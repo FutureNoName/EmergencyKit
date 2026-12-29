@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="EmergencyKit/EmergencyKit.csproj" />
+  <Project Path="EmergencyKit.Tests/EmergencyKit.Tests.csproj" />
+  <Project Path="../EmailPinger/EmailPinger.Core/EmailPinger.Core.csproj" />
+</Solution>

@@ -1,0 +1,18 @@
+{
+  // Measurement plan for "lab-series". Rule ids refer to MailNetworkLab's examples/deltachat-mailserver.json.
+  // All scenarios send through the lab's SOCKS5 proxy for side A, so control and measurement use the same path.
+  "repetitions": 2,
+  "acceptTimeout": 30,
+  "confirmTimeout": 20,
+  "drainTimeout": 90,
+  "pause": 2,
+  "pollMs": 250,
+  "control": true,
+  "scenarios": [
+    { "label": "clean", "rules": [], "proxy": "socks5://127.0.0.1:25300" },
+    { "label": "tcp-reject", "rules": ["a-tcp-reject"], "proxy": "socks5://127.0.0.1:25300" },
+    { "label": "tls-reset", "rules": ["a-tls-reset"], "proxy": "socks5://127.0.0.1:25300" },
+    { "label": "flaky", "rules": ["a-flaky"], "proxy": "socks5://127.0.0.1:25300" },
+    { "label": "receive-cut", "rules": ["a-receive-cut"], "proxy": "socks5://127.0.0.1:25300" }
+  ]
+}

@@ -1,0 +1,37 @@
+# Private Delta Chat accounts: they contain private keys. Never commit or share.
+accounts/
+lab-accounts/
+
+# Results and logs of measurements
+run/
+*.jsonl
+*.log
+
+# Certificates and keys
+*.pem
+*.pfx
+*.p12
+*.key
+
+# Build and test output
+bin/
+obj/
+artifacts/
+publish/
+TestResults/
+*.trx
+*.coverage
+coverage*.xml
+
+# Editors
+.editorconfig
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# System files
+.DS_Store
+Thumbs.db
+Desktop.ini

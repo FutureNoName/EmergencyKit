@@ -1,0 +1,45 @@
+{
+  // Tools that EmergencyKit does not implement. They are rated against the measured network situation and
+  // printed as options when Delta Chat could not deliver. Allowed facts in "requires":
+  // internet, dns, local-network, bluetooth, tor, lora-radio, endpoint (= one of "endpoints" reachable).
+  // bluetooth, tor and lora-radio are not measured yet and therefore count as "unknown" (never ruled out).
+  "channels": [
+    {
+      "id": "deltachat-fallback",
+      "displayName": "Delta Chat with another relay or proxy",
+      "summary": "In Delta Chat, add another relay (Relays) or a proxy under Settings → Advanced, then send again.",
+      "paths": [ { "name": "Internet", "requires": [ "internet" ] } ],
+      "prerequisites": [ "A relay invitation or proxy address is at hand (e.g. prepared in the kit)" ],
+      "moreInformation": "https://delta.chat/en/help"
+    },
+    {
+      "id": "matrix",
+      "displayName": "Matrix",
+      "summary": "Send the message to the contact with a Matrix client (e.g. Element).",
+      "paths": [ { "name": "Homeserver over the internet", "requires": [ "internet", "endpoint" ] } ],
+      "prerequisites": [ "Account on a homeserver", "Contact is known (Matrix ID)" ],
+      "endpoints": [ "matrix.org:443" ],
+      "moreInformation": "https://matrix.org/"
+    },
+    {
+      "id": "briar",
+      "displayName": "Briar",
+      "summary": "Peer-to-peer messenger: over Tor, on the same Wi-Fi or over Bluetooth without internet.",
+      "paths": [
+        { "name": "Tor", "requires": [ "internet", "tor" ] },
+        { "name": "Same Wi-Fi", "requires": [ "local-network" ] },
+        { "name": "Bluetooth in range", "requires": [ "bluetooth" ] }
+      ],
+      "prerequisites": [ "Contact added in advance by QR code or link", "Mainly Android; the desktop version is in beta" ],
+      "moreInformation": "https://briarproject.org/manual/"
+    },
+    {
+      "id": "meshtastic",
+      "displayName": "Meshtastic",
+      "summary": "Text messages over LoRa radios, without internet or mobile network.",
+      "paths": [ { "name": "LoRa radio", "requires": [ "lora-radio" ] } ],
+      "prerequisites": [ "LoRa device on both sides", "Same channel, and within radio range or connected by a mesh" ],
+      "moreInformation": "https://meshtastic.org/docs/introduction/"
+    }
+  ]
+}

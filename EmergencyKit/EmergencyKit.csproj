@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk" InitialTargets="CheckEmailPinger">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- EmailPinger is a repository of its own, cloned next to this one. Other location: -p:EmailPingerRoot=<path>/ -->
+    <EmailPingerRoot Condition="'$(EmailPingerRoot)' == ''">$(MSBuildProjectDirectory)/../../EmailPinger/</EmailPingerRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="2.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(EmailPingerRoot)EmailPinger.Core/EmailPinger.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="channels.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Runs before everything else, so a missing clone is not reported as a confusing compiler error. -->
+  <Target Name="CheckEmailPinger">
+    <Error Condition="!Exists('$(EmailPingerRoot)EmailPinger.Core/EmailPinger.Core.csproj')"
+           Text="EmailPinger was not found in &quot;$([System.IO.Path]::GetFullPath('$(EmailPingerRoot)'))&quot;. It is a separate repository: clone it next to this one, see README.md." />
+  </Target>
+
+</Project>
