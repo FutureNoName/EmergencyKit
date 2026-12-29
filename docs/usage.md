@@ -37,9 +37,9 @@ The examples use PowerShell on Windows. Differences on Linux are mentioned where
 ## The repositories
 
 ```powershell
-git clone <URL of this repository> EmergencyKit
-git clone <URL of EmailPinger> EmailPinger
-git clone <URL of MailNetworkLab> MailNetworkLab      # only for the lab
+git clone https://github.com/FutureNoName/EmergencyKit.git EmergencyKit
+git clone https://github.com/FutureNoName/EmailPinger.git EmailPinger
+git clone https://github.com/FutureNoName/MailNetworkLab.git MailNetworkLab      # only for the lab
 ```
 
 The three folders lie next to each other, and their names must be exactly these. To update, run `git pull` in each folder.

@@ -15,9 +15,9 @@ You need the .NET 10 SDK and two or three repositories **next to each other**, w
 | `MailNetworkLab` | creates controlled faults for testing | only for the lab |
 
 ```powershell
-git clone <URL of this repository> EmergencyKit
-git clone <URL of EmailPinger> EmailPinger
-git clone <URL of MailNetworkLab> MailNetworkLab      # only for the lab
+git clone https://github.com/FutureNoName/EmergencyKit.git EmergencyKit
+git clone https://github.com/FutureNoName/EmailPinger.git EmailPinger
+git clone https://github.com/FutureNoName/MailNetworkLab.git MailNetworkLab      # only for the lab
 cd EmergencyKit
 dotnet build
 ```

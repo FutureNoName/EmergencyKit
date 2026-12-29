@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: EmergencyKit
+    steps:
+      # The kit is built with EmailPinger, so both repositories must lie next to each other.
+      - name: Check out EmergencyKit
+        uses: actions/checkout@v7
+        with:
+          path: EmergencyKit
+
+      - name: Check out EmailPinger
+        uses: actions/checkout@v7
+        with:
+          repository: FutureNoName/EmailPinger
+          path: EmailPinger
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: EmergencyKit/global.json
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+
+      # The tests use fakes: no Delta Chat server, account or network needed.
+      - name: Unit tests
+        run: dotnet test --no-build --configuration Release
